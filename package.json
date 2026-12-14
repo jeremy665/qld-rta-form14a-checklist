@@ -1,0 +1,52 @@
+{
+  "name": "qld-rta-form14a-checklist",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT library and CLI for Queensland RTA Form 14a 37-point exit inspection scoring, fair-wear-and-tear classification, bond deduction risk modeling, and Brisbane quote red-flag auditing.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "qld-rta-form14a-checklist": "./bin/cli.js"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "queensland",
+    "rta",
+    "form-14a",
+    "brisbane",
+    "bond-cleaning",
+    "end-of-lease",
+    "tenancy",
+    "real-estate",
+    "australia",
+    "checklist"
+  ],
+  "author": "Bond Clean Brisbane <info@bondcleanbrisbane.com>",
+  "license": "MIT",
+  "homepage": "https://bondcleanbrisbane.com/bond-cleaning-checklist-brisbane/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeremy665/qld-rta-form14a-checklist.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/qld-rta-form14a-checklist/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

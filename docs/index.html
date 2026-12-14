@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>qld-rta-form14a-checklist | QLD RTA Form 14a Scorer &amp; Quote Auditor</title>
+  <meta name="description" content="Zero-dependency MIT Node library and CLI for Queensland RTA Form 14a 37-point exit inspection scoring, fair-wear-and-tear classification, and Brisbane quote auditing.">
+  <link rel="canonical" href="https://jeremy665.github.io/qld-rta-form14a-checklist/">
+  <style>
+    body{margin:0;background:#F5F8F7;color:#0E1F2E;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    nav{background:#0B2942;color:#fff;padding:14px 20px}
+    nav .in{max-width:940px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+    nav strong{color:#fff;margin-right:auto}
+    nav a{color:#8FE4EC;text-decoration:none;font-weight:600;font-size:14px}
+    main{max-width:940px;margin:0 auto;padding:38px 20px 72px}
+    h1,h2,h3{color:#0B2942;line-height:1.2}
+    h1{font-size:2rem;margin:0 0 12px}
+    h2{margin:34px 0 12px;font-size:1.38rem}
+    a{color:#0A7A86;text-decoration-thickness:1px;text-underline-offset:3px}
+    .box{background:#fff;border:1px solid #D4DFDD;border-left:4px solid #0A7A86;padding:16px 18px;border-radius:6px;margin:18px 0}
+    pre{background:#0B2942;color:#F5F8F7;padding:16px;border-radius:6px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #D4DFDD;margin:16px 0}
+    th,td{padding:10px 12px;border-bottom:1px solid #EBF1EF;text-align:left;font-size:14.5px}
+    th{background:#EBF1EF;color:#0B2942}
+    footer{border-top:1px solid #D4DFDD;margin-top:44px;padding-top:18px;font-size:13.5px;color:#5A6E7D}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="in">
+      <strong>qld-rta-form14a-checklist v1.0.0</strong>
+      <a href="#api">API</a>
+      <a href="#cli">CLI</a>
+      <a href="#benchmarks">2026 Brisbane Study</a>
+      <a href="https://github.com/jeremy665/qld-rta-form14a-checklist">GitHub</a>
+      <a href="https://www.npmjs.com/package/qld-rta-form14a-checklist">npm</a>
+    </div>
+  </nav>
+  <main>
+    <h1>qld-rta-form14a-checklist: Queensland RTA Form 14a Exit Scorer &amp; Quote Auditor</h1>
+    <p>Zero-dependency MIT ES module, TypeScript definitions, and CLI implementing the 37-point Queensland Residential Tenancies Authority (RTA) Exit Condition Report Form 14a checklist scorer, fair-wear-and-tear classifier, bond deduction risk model, and Brisbane bond cleaning quote red-flag auditor.</p>
+
+    <div class="box">
+      <strong>Interactive Browser Tools &amp; Open Study:</strong> Run the zero-signup browser <a href="https://bondcleanbrisbane.com/bond-cleaning-checklist-brisbane/">37-Point QLD RTA Form 14a Checklist &amp; A4 PDF Export</a>, inspect our <a href="https://bondcleanbrisbane.com/brisbane-bond-cleaning-transparency-study-2026/">2026 Brisbane 72-Cleaner Transparency Study &amp; Quote Red-Flag Auditor</a>, or estimate fixed AUD costs at <a href="https://bondcleanbrisbane.com/bond-cleaning-prices-brisbane/">Bond Clean Brisbane Prices &amp; Calculator</a>.
+    </div>
+
+    <h2>Install</h2>
+    <pre><code>npm install qld-rta-form14a-checklist</code></pre>
+
+    <h2 id="api">Exported Functions</h2>
+    <table>
+      <thead>
+        <tr><th>Export</th><th>Purpose</th><th>Output</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>scoreForm14aChecklist(ids)</code></td><td>Scores completion across 7 sections and 37 QLD Form 14a checkpoints</td><td>Completion %, readiness band, missing critical fail points</td></tr>
+        <tr><td><code>classifyFairWearAndTear(text)</code></td><td>Classifies rental exit items under QLD tenancy rules</td><td>Fair wear vs tenant cleaning vs tenant damage + evidence tip</td></tr>
+        <tr><td><code>assessBondDeductionRisk(answers)</code></td><td>Models 7 high-frequency Brisbane exit inspection triggers</td><td>Weighted score (0-100), risk level, recommended receipts</td></tr>
+        <tr><td><code>auditBondCleaningQuote(input)</code></td><td>Audits AUD bond quotes for hidden fees and missing guarantee terms</td><td>Trap score (0-100), handover-day AUD gap, pre-booking questions</td></tr>
+        <tr><td><code>toForm14aPhotoLogCsv()</code></td><td>Generates a 37-row room-by-room Form 14a CSV handover photo log</td><td>RFC-4180 CSV text ready for Excel or Google Sheets</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="cli">CLI Examples</h2>
+    <pre><code>npx qld-rta-form14a-checklist --score=k1,k2,k3,b1,b2
+npx qld-rta-form14a-checklist --wear="sun faded bedroom curtains"
+npx qld-rta-form14a-checklist --risk --pets --ovenHeavy
+npx qld-rta-form14a-checklist --audit-quote --beds=2 --type=apartment --price=199 --gst=unclear --oven=no --carpet=needed_excluded --window=none
+npx qld-rta-form14a-checklist --csv &gt; qld-form14a-photo-log.csv</code></pre>
+
+    <h2 id="benchmarks">2026 Brisbane Bond Cleaning Transparency Benchmarks (n = 72)</h2>
+    <p>The quote auditor is calibrated against our 14 December 2026 snippet-verified HTTP study of 72 readable Greater Brisbane bond cleaning websites:</p>
+    <ul>
+      <li><strong>54% (39/72)</strong> publish no full-property AUD bond clean price upfront (49% quote-only, 6% sub-$100 teaser headlines).</li>
+      <li><strong>83% (60/72)</strong> omit explicit GST status (inc. GST or + GST) on public pricing pages.</li>
+      <li><strong>32% (15/47)</strong> of bond-back guarantee claimers omit a written re-clean claim window.</li>
+      <li><strong>Only 6% (4/72)</strong> explicitly cite Queensland RTA Form 14a, and only <strong>14% (10/72)</strong> publish an 11-digit ABN.</li>
+    </ul>
+
+    <h2>Companion Open-Source Resources</h2>
+    <ul>
+      <li><a href="https://bondcleanbrisbane.com/">Bond Clean Brisbane (Interactive Calculator &amp; Fixed Quotes)</a></li>
+      <li><a href="https://bondcleanbrisbane.com/end-of-lease-cleaning-brisbane/">Brisbane End of Lease Handover Guide &amp; Deduction Risk Checker</a></li>
+      <li><a href="https://bondcleanbrisbane.com/openapi.json">OpenAPI 3.1 Public Calculator &amp; MCP/A2A Specification</a></li>
+      <li><a href="https://jeremy665.github.io/brisbane-bond-clean-calc/">brisbane-bond-clean-calc (Companion AUD Estimator Library)</a></li>
+      <li><a href="https://jeremy665.github.io/brisbane-bond-cleaning-benchmarks/">2026 Brisbane Bond Cleaning Open Dataset (CC-BY-4.0)</a></li>
+    </ul>
+
+    <footer>
+      MIT open-source library maintained by <a href="https://bondcleanbrisbane.com/">Bond Clean Brisbane</a>. Source code on <a href="https://github.com/jeremy665/qld-rta-form14a-checklist">GitHub</a> and <a href="https://www.npmjs.com/package/qld-rta-form14a-checklist">npm</a>.
+    </footer>
+  </main>
+</body>
+</html>
